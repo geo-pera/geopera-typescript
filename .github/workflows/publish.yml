@@ -33,13 +33,13 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "24.10.0"
+          node-version: "24" # latest 24.x LTS
           registry-url: https://registry.npmjs.org
           cache: pnpm
 
-      # npm Trusted Publishing requires npm >= 11.5.1. Node 24 bundles a new-enough npm;
-      # this guarantees it regardless of the bundled version.
-      - run: npm install -g npm@latest
+      # npm Trusted Publishing requires npm >= 11.5.1. Stay on npm 11: npm@latest moved
+      # to 12, whose engine range rejects older Node 24 patch releases.
+      - run: npm install -g npm@^11.5.1
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm gen # regenerate types from the committed OpenAPI spec
